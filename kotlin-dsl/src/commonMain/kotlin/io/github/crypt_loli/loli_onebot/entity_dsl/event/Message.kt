@@ -8,13 +8,13 @@ import io.github.crypt_loli.loli_onebot.events.*
 
 suspend fun OneBotPrivateMessageEvent.reply(message: String) = clientApi.sendPrivateMessage(userId, message)
 suspend fun OneBotPrivateMessageEvent.reply(data: RawOneBotMessage) = clientApi.sendPrivateMessage(userId, data)
-suspend fun OneBotGroupMessageEvent.reply(message: String) = clientApi.sendGroupMessage(userId, message)
-suspend fun OneBotGroupMessageEvent.reply(data: RawOneBotMessage) = clientApi.sendGroupMessage(userId, data)
+suspend fun OneBotGroupMessageEvent.reply(message: String) = clientApi.sendGroupMessage(groupId, message)
+suspend fun OneBotGroupMessageEvent.reply(data: RawOneBotMessage) = clientApi.sendGroupMessage(groupId, data)
 
 suspend fun OneBotPrivateMessageEvent.replyAsync(message: String) = clientApi.sendPrivateMessageAsync(userId, message)
 suspend fun OneBotPrivateMessageEvent.replyAsync(data: RawOneBotMessage) = clientApi.sendPrivateMessageAsync(userId, data)
-suspend fun OneBotGroupMessageEvent.replyAsync(message: String) = clientApi.sendGroupMessageAsync(userId, message)
-suspend fun OneBotGroupMessageEvent.replyAsync(data: RawOneBotMessage) = clientApi.sendGroupMessageAsync(userId, data)
+suspend fun OneBotGroupMessageEvent.replyAsync(message: String) = clientApi.sendGroupMessageAsync(groupId, message)
+suspend fun OneBotGroupMessageEvent.replyAsync(data: RawOneBotMessage) = clientApi.sendGroupMessageAsync(groupId, data)
 
 /**
  * 如果此消息回复了其它消息
