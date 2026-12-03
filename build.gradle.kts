@@ -35,6 +35,10 @@ allprojects {
             browser()
             nodejs()
         }
+        wasmJs {
+            browser()
+            nodejs()
+        }
     }
 }
 
