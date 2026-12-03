@@ -42,7 +42,7 @@ fun Route.applyLoliOneBotServer(
             if (isActive) {
                 system.clients += client
 
-                runCatching {
+                val result = runCatching {
                     for (frame in incoming) {
                         when (frame) {
                             is Frame.Text -> client.onTextReceived(frame.readText())
@@ -53,7 +53,7 @@ fun Route.applyLoliOneBotServer(
 
                 client.onDisconnect()
                 system.clients -= client
-                system.listener.onClientOffline(client)
+                system.listener.onClientOffline(client, result.exceptionOrNull())
             }
         }
     }
