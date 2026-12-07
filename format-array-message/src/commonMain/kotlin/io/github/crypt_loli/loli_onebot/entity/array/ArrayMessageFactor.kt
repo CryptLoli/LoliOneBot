@@ -33,7 +33,10 @@ class ArrayMessageFactor {
 
             runCatching {
                 jsonReceive.decodeFromJsonElement(type.serializer, entity.data)
-                    .apply { this.baseType = entity.type }
+                    .apply {
+                        this.baseType = entity.type
+                        this.raw = entity.data
+                    }
             }
                 .fold(
                     onSuccess = { it },

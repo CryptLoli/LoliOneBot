@@ -6,7 +6,7 @@ import kotlinx.serialization.json.JsonElement
 
 data class UnknownEntity(
     override var baseType: String,
-    val data: JsonElement
+    override var raw: JsonElement
 ): ArrayEntity() {
-    override fun encode() = data
+    override fun encode() = raw
 }
