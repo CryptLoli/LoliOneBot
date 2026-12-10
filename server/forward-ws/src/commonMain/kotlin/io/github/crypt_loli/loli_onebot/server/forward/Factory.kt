@@ -18,21 +18,19 @@ fun Route.applyOneBotServer(
     route(path) {
         install(createRouteScopedPlugin("OneBotAuth") {
             onCall { call ->
-                system.onAnyWSConnected(call)
+                system.preWSSwitch(call)
             }
         })
         webSocket {
             val connection = ForwardWSConnection(system.server, this)
-            system.onConnection(connection) {
-                runCatching {
-                    for (frame in incoming) {
-                        when (frame) {
-                            is Frame.Text -> connection.onTextReceived(frame.readText())
-                            else -> {}
-                        }
+
+            system.onWSSwitched(connection) {
+                for (frame in incoming) {
+                    when (frame) {
+                        is Frame.Text -> connection.onTextReceived(frame.readText())
+                        else -> {}
                     }
                 }
-                system.onDisconnect(connection)
             }
         }
     }
