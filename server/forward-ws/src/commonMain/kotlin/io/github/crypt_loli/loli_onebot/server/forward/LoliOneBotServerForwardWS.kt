@@ -18,7 +18,7 @@ class LoliOneBotServerForwardWS(
 
     val connections = mutableSetOf<ForwardWSConnection>()
 
-    suspend fun onAnyWSConnected(call: PipelineCall) {
+    suspend fun preWSSwitch(call: PipelineCall) {
         run checkAccessToken@ {
             accessToken?.also { accessToken ->
                 val clientToken = call.request.headers[HttpHeaders.Authorization]?.removePrefix("Bearer ")
@@ -32,15 +32,14 @@ class LoliOneBotServerForwardWS(
         }
     }
 
-    suspend fun onConnection(connection: ForwardWSConnection, block: suspend (connection: OneBotConnection) -> Unit = {}) {
+    suspend fun onWSSwitched(connection: ForwardWSConnection, block: suspend (connection: OneBotConnection) -> Unit = {}) {
         server.onConnection(connection.api) {
             connections += connection
-            block(it)
-        }
-    }
 
-    suspend fun onDisconnect(connection: ForwardWSConnection, reason: Throwable? = null) {
-        server.onDisconnect(connection.api, reason)
-        connections -= connection
+            val result = runCatching { block(it) }
+
+            connections -= connection
+            server.onDisconnect(connection.api, result.exceptionOrNull())
+        }
     }
 }
