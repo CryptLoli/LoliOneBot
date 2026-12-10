@@ -6,5 +6,4 @@ suspend inline fun <reified T> produceOne(block: suspend Channel<T>.() -> Unit) 
     .apply {
         runCatching { block() }.onFailure { close(it) }
     }
-    .receiveCatching()
-    .getOrThrow()
+    .receive()
