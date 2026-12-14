@@ -36,7 +36,10 @@ class EventRegistry {
     }
     fun parse(raw: JsonObject, api: OneBotApi? = null) = events.values
         .firstNotNullOfOrNull { it.parse(raw) }
-        ?.also { entity -> api?.also { api -> entity.api = api } }
+        ?.apply {
+            if (api != null) this.api = api
+            this.raw = raw
+        }
 
     inline fun <reified Event: OneBotEvent> encode(entity: Event, account: Account): JsonObject {
         if (entity.time == Instant.DISTANT_PAST) entity.time = Clock.System.now()
@@ -46,6 +49,7 @@ class EventRegistry {
             content = requireNotNull(events[entity::class]) { "类型 ${entity::class} 不在已知事件表里" }.keysAsJsonObject +
                     jsonSend.encodeToJsonElement<Event>(entity).jsonObject
         )
+            .also { raw -> entity.raw = raw }
     }
 
 }
