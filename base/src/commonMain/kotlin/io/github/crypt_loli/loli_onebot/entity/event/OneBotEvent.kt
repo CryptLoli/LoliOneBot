@@ -5,6 +5,7 @@ import io.github.crypt_loli.loli_onebot.utils.serializer.InstantLongSSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
+import kotlinx.serialization.json.JsonObject
 import kotlin.time.Instant
 
 /**
@@ -18,6 +19,11 @@ open class OneBotEvent(
     @SerialName("self_id")
     open var selfId: Long = 0L
 ) {
+    /**
+     * 原始数据, 仅作为 接受方 / `encode`过一次发送方 时存在
+     */
+    @Transient
+    lateinit var raw: JsonObject
     @Transient
     lateinit var api: OneBotApi
 }
